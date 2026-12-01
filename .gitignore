@@ -1,0 +1,29 @@
+# Inputs et énoncés Advent of Code : personnels, à ne pas publier
+# (demande explicite de l'auteur : https://adventofcode.com/about#faq_copying)
+# (aoc-cli écrit « input » et « puzzle.md » par défaut)
+input
+input*.txt
+puzzle.md
+enonce.md
+
+# Cookie de session adventofcode.com (secret)
+.adventofcode.session
+.aoc_session
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

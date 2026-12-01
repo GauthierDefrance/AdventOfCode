@@ -1,0 +1,20 @@
+[project]
+name = "adventofcode"
+version = "0.1.0"
+description = "Mes solutions Advent of Code, organisées par année."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "jjava>=1.0a8",
+    "jupyterlab>=4.6.6",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "questionary>=2.1.1",
+]

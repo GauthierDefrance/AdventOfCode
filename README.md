@@ -1,0 +1,39 @@
+<p align="center">
+  <img src="ressources/guirlande.svg" alt="Guirlande lumineuse" width="100%">
+</p>
+
+<h1 align="center">Advent Of Code : Solutions de GD</h1>
+
+<p align="center">
+  Mes solutions des puzzles d'<a href="https://adventofcode.com/">Advent of Code</a>, dans plusieurs langages.
+</p>
+
+## Progression
+
+| Année            | Langages | Étoiles   |
+|:----------------:|----------|:---------:|
+| [2026](src/2026) | Python   | 0 / 24 ⭐ |
+
+### <img src="ressources/sapin.svg" alt="" height="28"> 2026
+
+| Jour | Puzzle                                            | Langage | Étoiles  |
+|:----:|---------------------------------------------------|---------|:--------:|
+| 1    | [Dusty Shed](https://adventofcode.com/2026/day/1) | Python  | en cours |
+
+## Structure
+
+```
+src/
+└── 2026/          # une année
+    └── day01/     # un puzzle : solution(s) et input
+```
+
+Les inputs et les énoncés ne sont pas publiés, à la demande de l'auteur d'Advent of Code.
+
+---
+
+<p align="center">
+  <img src="ressources/Merry%20X'mas%2C%20Pixel%20Jeff.gif" alt="Salon de Noël en pixel art : sapin illuminé, cheminée, chaussettes, couronne et chien endormi" width="600">
+  <br>
+  <sub><i>Merry X'mas</i>, pixel art de Pixel Jeff</sub>
+</p>
