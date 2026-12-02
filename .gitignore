@@ -1,6 +1,6 @@
 # Inputs et énoncés Advent of Code : personnels, à ne pas publier
 # (demande explicite de l'auteur : https://adventofcode.com/about#faq_copying)
-# (aoc-cli écrit « input » et « puzzle.md » par défaut)
+# (aoc-cli écrit « input.txt » et « puzzle.md » par défaut)
 input
 input*.txt
 puzzle.md

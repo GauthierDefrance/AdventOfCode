@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Le hook git doit garder des fins de ligne Unix
+.githooks/pre-commit text eol=lf
