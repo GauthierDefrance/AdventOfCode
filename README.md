@@ -17,10 +17,11 @@
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2026
 
-| Jour                | Puzzle                                                      | Langage | Étoiles |
-| :-----------------: | ----------------------------------------------------------- | ------- | :-----: |
-| [1](src/2026/day01) | [Dusty Shed](https://adventofcode.com/2026/day/1)           | Python  | ⭐⭐    |
-| [2](src/2026/day02) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | Python  | ⭐⭐    |
+| Jour                | Puzzle                                                      | Langage | Étoiles  |
+| :-----------------: | ----------------------------------------------------------- | ------- | :------: |
+| [1](src/2026/day01) | [Dusty Shed](https://adventofcode.com/2026/day/1)           | Python  | ⭐⭐     |
+| [2](src/2026/day02) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | Python  | ⭐⭐     |
+| [3](src/2026/day03) | [Foggy Forest](https://adventofcode.com/2026/day/3)         | Python  | en cours |
 <!-- progression:end -->
 
 ## Structure
