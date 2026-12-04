@@ -13,7 +13,7 @@
 <!-- progression:start -->
 | Année            | Langages | Étoiles   |
 | :--------------: | -------- | :-------: |
-| [2026](src/2026) | Python   | 6 / 24 ⭐ |
+| [2026](src/2026) | Python   | 8 / 24 ⭐ |
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2026
 
@@ -22,6 +22,7 @@
 | [1](src/2026/day01) | [Dusty Shed](https://adventofcode.com/2026/day/1)           | Python  | ⭐⭐    |
 | [2](src/2026/day02) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | Python  | ⭐⭐    |
 | [3](src/2026/day03) | [Foggy Forest](https://adventofcode.com/2026/day/3)         | Python  | ⭐⭐    |
+| [4](src/2026/day04) | [Perilous Pier](https://adventofcode.com/2026/day/4)        | Python  | ⭐⭐    |
 <!-- progression:end -->
 
 ## Structure
