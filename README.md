@@ -11,9 +11,9 @@
 ## Progression
 
 <!-- progression:start -->
-| Année            | Langages | Étoiles   |
-| :--------------: | -------- | :-------: |
-| [2026](src/2026) | Python   | 8 / 24 ⭐ |
+| Année            | Langages | Étoiles    |
+| :--------------: | -------- | :--------: |
+| [2026](src/2026) | Python   | 10 / 24 ⭐ |
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2026
 
@@ -23,6 +23,7 @@
 | [2](src/2026/day02) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | Python  | ⭐⭐    |
 | [3](src/2026/day03) | [Foggy Forest](https://adventofcode.com/2026/day/3)         | Python  | ⭐⭐    |
 | [4](src/2026/day04) | [Perilous Pier](https://adventofcode.com/2026/day/4)        | Python  | ⭐⭐    |
+| [5](src/2026/day05) | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | Python  | ⭐⭐    |
 <!-- progression:end -->
 
 ## Structure
