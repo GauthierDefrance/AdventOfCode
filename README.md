@@ -13,7 +13,7 @@
 <!-- progression:start -->
 | Année            | Langages | Étoiles    |
 | :--------------: | -------- | :--------: |
-| [2026](src/2026) | Python   | 12 / 24 ⭐ |
+| [2026](src/2026) | Python   | 14 / 24 ⭐ |
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2026
 
@@ -25,6 +25,7 @@
 | [4](src/2026/day04) | [Perilous Pier](https://adventofcode.com/2026/day/4)        | Python  | ⭐⭐    |
 | [5](src/2026/day05) | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | Python  | ⭐⭐    |
 | [6](src/2026/day06) | [Obscured Airfield](https://adventofcode.com/2026/day/6)    | Python  | ⭐⭐    |
+| [7](src/2026/day07) | [Lava Flows](https://adventofcode.com/2026/day/7)           | Python  | ⭐⭐    |
 <!-- progression:end -->
 
 ## Structure
