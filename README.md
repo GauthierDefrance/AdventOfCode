@@ -28,7 +28,7 @@
 | [6](src/2026/day06) | [Obscured Airfield](https://adventofcode.com/2026/day/6)    | Python  | ⭐⭐     |
 | [7](src/2026/day07) | [Lava Flows](https://adventofcode.com/2026/day/7)           | Python  | ⭐⭐     |
 | [8](src/2026/day08) | [Word Pass](https://adventofcode.com/2026/day/8)            | Python  | ⭐⭐     |
-| [9](src/2026/day09) | [Peaceful Parlor](https://adventofcode.com/2026/day/9)      | —       | en cours |
+| [9](src/2026/day09) | [Peaceful Parlor](https://adventofcode.com/2026/day/9)      | Python  | en cours |
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2015
 
