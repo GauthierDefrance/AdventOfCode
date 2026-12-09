@@ -14,6 +14,7 @@
 | Année            | Langages | Étoiles    |
 | :--------------: | -------- | :--------: |
 | [2026](src/2026) | Python   | 14 / 24 ⭐ |
+| [2015](src/2015) | Kotlin   | 2 / 50 ⭐  |
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2026
 
@@ -26,6 +27,13 @@
 | [5](src/2026/day05) | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | Python  | ⭐⭐    |
 | [6](src/2026/day06) | [Obscured Airfield](https://adventofcode.com/2026/day/6)    | Python  | ⭐⭐    |
 | [7](src/2026/day07) | [Lava Flows](https://adventofcode.com/2026/day/7)           | Python  | ⭐⭐    |
+
+### <img src="ressources/sapin.svg" alt="" height="28"> 2015
+
+| Jour                | Puzzle                                                                   | Langage | Étoiles  |
+| :-----------------: | ------------------------------------------------------------------------ | ------- | :------: |
+| [1](src/2015/day01) | [Not Quite Lisp](https://adventofcode.com/2015/day/1)                    | Kotlin  | ⭐⭐     |
+| [2](src/2015/day02) | [I Was Told There Would Be No Math](https://adventofcode.com/2015/day/2) | —       | en cours |
 <!-- progression:end -->
 
 ## Structure
