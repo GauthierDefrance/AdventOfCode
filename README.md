@@ -13,22 +13,23 @@
 <!-- progression:start -->
 | Année            | Langages | Étoiles    |
 | :--------------: | -------- | :--------: |
-| [2026](src/2026) | Python   | 18 / 24 ⭐ |
+| [2026](src/2026) | Python   | 20 / 24 ⭐ |
 | [2015](src/2015) | Kotlin   | 2 / 50 ⭐  |
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2026
 
-| Jour                | Puzzle                                                      | Langage | Étoiles |
-| :-----------------: | ----------------------------------------------------------- | ------- | :-----: |
-| [1](src/2026/day01) | [Dusty Shed](https://adventofcode.com/2026/day/1)           | Python  | ⭐⭐    |
-| [2](src/2026/day02) | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | Python  | ⭐⭐    |
-| [3](src/2026/day03) | [Foggy Forest](https://adventofcode.com/2026/day/3)         | Python  | ⭐⭐    |
-| [4](src/2026/day04) | [Perilous Pier](https://adventofcode.com/2026/day/4)        | Python  | ⭐⭐    |
-| [5](src/2026/day05) | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | Python  | ⭐⭐    |
-| [6](src/2026/day06) | [Obscured Airfield](https://adventofcode.com/2026/day/6)    | Python  | ⭐⭐    |
-| [7](src/2026/day07) | [Lava Flows](https://adventofcode.com/2026/day/7)           | Python  | ⭐⭐    |
-| [8](src/2026/day08) | [Word Pass](https://adventofcode.com/2026/day/8)            | Python  | ⭐⭐    |
-| [9](src/2026/day09) | [Peaceful Parlor](https://adventofcode.com/2026/day/9)      | Python  | ⭐⭐    |
+| Jour                 | Puzzle                                                      | Langage | Étoiles |
+| :------------------: | ----------------------------------------------------------- | ------- | :-----: |
+| [1](src/2026/day01)  | [Dusty Shed](https://adventofcode.com/2026/day/1)           | Python  | ⭐⭐    |
+| [2](src/2026/day02)  | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | Python  | ⭐⭐    |
+| [3](src/2026/day03)  | [Foggy Forest](https://adventofcode.com/2026/day/3)         | Python  | ⭐⭐    |
+| [4](src/2026/day04)  | [Perilous Pier](https://adventofcode.com/2026/day/4)        | Python  | ⭐⭐    |
+| [5](src/2026/day05)  | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | Python  | ⭐⭐    |
+| [6](src/2026/day06)  | [Obscured Airfield](https://adventofcode.com/2026/day/6)    | Python  | ⭐⭐    |
+| [7](src/2026/day07)  | [Lava Flows](https://adventofcode.com/2026/day/7)           | Python  | ⭐⭐    |
+| [8](src/2026/day08)  | [Word Pass](https://adventofcode.com/2026/day/8)            | Python  | ⭐⭐    |
+| [9](src/2026/day09)  | [Peaceful Parlor](https://adventofcode.com/2026/day/9)      | Python  | ⭐⭐    |
+| [10](src/2026/day10) | [Icy Expanse](https://adventofcode.com/2026/day/10)         | Python  | ⭐⭐    |
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2015
 
