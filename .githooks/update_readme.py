@@ -13,6 +13,10 @@ puzzle.md n'étant pas versionné, un clone peut ne pas l'avoir. Dans ce cas :
 - le titre et les étoiles déjà écrits dans le README ne reculent jamais.
 Seul le bloc entre les marqueurs <!-- progression:... --> du README est réécrit.
 
+Le script tient aussi à jour, dans .gitattributes (entre # linguist:start et # linguist:end),
+une règle linguist-language par notebook, tirée de son kernel, pour que GitHub compte
+chaque notebook dans son vrai langage (Kotlin, Python...) au lieu de « Jupyter Notebook ».
+
 Après un nouveau clone, réactiver le hook : git config core.hooksPath .githooks
 """
 
@@ -32,6 +36,8 @@ from typing import NamedTuple
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 START, END = "<!-- progression:start -->", "<!-- progression:end -->"
+GITATTRIBUTES = ROOT / ".gitattributes"
+LINGUIST_START, LINGUIST_END = "# linguist:start", "# linguist:end"
 
 EXTENSIONS = {
     ".py": "Python", ".java": "Java", ".rs": "Rust", ".cpp": "C++", ".c": "C",
@@ -206,6 +212,39 @@ def render(years: dict[int, list[Day]]) -> str:
     return "\n\n".join([table(["Année", "Langages", "Étoiles"], "clc", summary), *sections])
 
 
+def linguist_rules() -> str:
+    """Une règle par notebook : GitHub (Linguist) ne lit pas le kernel et compte tout en « Jupyter Notebook »."""
+    rules = []
+    for notebook in sorted((ROOT / "src").rglob("*.ipynb")):
+        if ".ipynb_checkpoints" in notebook.parts:
+            continue
+        language = notebook_language(notebook)
+        if language:
+            path = notebook.relative_to(ROOT).as_posix()
+            rules.append(f"{path.replace(' ', '[[:space:]]')} linguist-language={language.replace(' ', '-')}")
+    return "\n".join(["# Généré par .githooks/update_readme.py à partir du kernel de chaque notebook", *rules])
+
+
+def write_if_changed(path: Path, old: str, new: str) -> bool:
+    if new == old:
+        return False
+    newline = "\r\n" if path.exists() and b"\r\n" in path.read_bytes() else "\n"
+    path.write_text(new, encoding="utf-8", newline=newline)
+    return True
+
+
+def update_gitattributes() -> None:
+    text = GITATTRIBUTES.read_text(encoding="utf-8") if GITATTRIBUTES.exists() else ""
+    block = f"{LINGUIST_START}\n{linguist_rules()}\n{LINGUIST_END}"
+    if LINGUIST_START in text and LINGUIST_END in text:
+        before, rest = text.split(LINGUIST_START, 1)
+        updated = before + block + rest.split(LINGUIST_END, 1)[1]
+    else:
+        updated = text.rstrip("\n") + ("\n\n" if text.strip() else "") + block + "\n"
+    if write_if_changed(GITATTRIBUTES, text, updated):
+        print(".gitattributes : langages des notebooks mis à jour")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # accents lisibles dans la sortie de git
     text = README.read_text(encoding="utf-8")
@@ -214,10 +253,9 @@ def main() -> None:
     before, rest = text.split(START, 1)
     block, after = rest.split(END, 1)
     updated = f"{before}{START}\n{render(collect(known(block)))}\n{END}{after}"
-    if updated != text:
-        newline = "\r\n" if b"\r\n" in README.read_bytes() else "\n"
-        README.write_text(updated, encoding="utf-8", newline=newline)
+    if write_if_changed(README, text, updated):
         print("README : progression mise à jour")
+    update_gitattributes()
 
 
 if __name__ == "__main__":

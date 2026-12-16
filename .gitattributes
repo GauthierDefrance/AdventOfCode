@@ -3,3 +3,19 @@
 
 # Le hook git doit garder des fins de ligne Unix
 .githooks/pre-commit text eol=lf
+
+# linguist:start
+# Généré par .githooks/update_readme.py à partir du kernel de chaque notebook
+src/2015/day01/day01.ipynb linguist-language=Kotlin
+src/2026/day01/day01.ipynb linguist-language=Python
+src/2026/day02/day02.ipynb linguist-language=Python
+src/2026/day03/day03.ipynb linguist-language=Python
+src/2026/day04/day04.ipynb linguist-language=Python
+src/2026/day05/day05.ipynb linguist-language=Python
+src/2026/day06/day06.ipynb linguist-language=Python
+src/2026/day07/day07.ipynb linguist-language=Python
+src/2026/day08/day08.ipynb linguist-language=Python
+src/2026/day09/day09.ipynb linguist-language=Python
+src/2026/day10/day10.ipynb linguist-language=Python
+src/2026/day11/day11.ipynb linguist-language=Python
+# linguist:end

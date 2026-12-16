@@ -1,5 +1,6 @@
 #!/bin/sh
-# Avant chaque commit : met à jour la progression du README et l'ajoute au commit.
+# Avant chaque commit : met à jour la progression du README et les langages des notebooks
+# dans .gitattributes, puis les ajoute au commit.
 # Un échec (pas de réseau, pas d'uv...) ne bloque jamais le commit.
-uv run --quiet .githooks/update_readme.py && git add README.md
+uv run --quiet .githooks/update_readme.py && git add README.md .gitattributes
 exit 0
