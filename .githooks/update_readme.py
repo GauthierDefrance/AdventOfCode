@@ -7,6 +7,8 @@ Pour chaque jour :
 - le titre et les étoiles viennent de puzzle.md. S'il manque, ou si le jour n'a pas
   encore ses 2 étoiles, l'énoncé est retéléchargé avec aoc-cli (cookie de session requis) ;
 - le langage vient des fichiers de solution (pour un notebook : son kernel).
+puzzle.md n'étant pas versionné, un autre clone peut ne pas l'avoir : le titre et les
+étoiles déjà écrits dans le README sont alors conservés (jamais de retour en arrière).
 Seul le bloc entre les marqueurs <!-- progression:... --> du README est réécrit.
 
 Après un nouveau clone, réactiver le hook : git config core.hooksPath .githooks
@@ -103,7 +105,18 @@ def refresh(year: int, day: int, puzzle: Path) -> None:
             shutil.copyfile(fresh, puzzle)
 
 
-def collect() -> dict[int, list[Day]]:
+ROW = re.compile(r"\[([^\]]*)\]\(https://adventofcode\.com/(\d+)/day/(\d+)\)\s*\|[^|\n]*\|([^|\n]*)\|")
+
+
+def known(block: str) -> dict[tuple[int, int], tuple[str | None, int]]:
+    """(titre, étoiles) déjà affichés dans le README, par (année, jour)."""
+    found = {}
+    for title, year, day, stars in ROW.findall(block):
+        found[int(year), int(day)] = (None if title == f"Jour {int(day)}" else title, min(stars.count("⭐"), 2))
+    return found
+
+
+def collect(previous: dict[tuple[int, int], tuple[str | None, int]]) -> dict[int, list[Day]]:
     years = {}
     for year_dir in sorted((ROOT / "src").iterdir()):
         if not (year_dir.is_dir() and year_dir.name.isdigit()):
@@ -116,6 +129,8 @@ def collect() -> dict[int, list[Day]]:
             number, puzzle = int(match.group(1)), folder / "puzzle.md"
             refresh(int(year_dir.name), number, puzzle)
             title, stars = read_puzzle(puzzle)
+            old_title, old_stars = previous.get((int(year_dir.name), number), (None, 0))
+            title, stars = title or old_title, max(stars, old_stars)
             days.append(Day(number, folder, title, languages(folder), stars))
         if days:
             years[int(year_dir.name)] = days
@@ -163,8 +178,8 @@ def main() -> None:
     if START not in text or END not in text:
         raise SystemExit(f"README : marqueurs {START} et {END} introuvables")
     before, rest = text.split(START, 1)
-    after = rest.split(END, 1)[1]
-    updated = f"{before}{START}\n{render(collect())}\n{END}{after}"
+    block, after = rest.split(END, 1)
+    updated = f"{before}{START}\n{render(collect(known(block)))}\n{END}{after}"
     if updated != text:
         newline = "\r\n" if b"\r\n" in README.read_bytes() else "\n"
         README.write_text(updated, encoding="utf-8", newline=newline)
