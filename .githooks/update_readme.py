@@ -7,15 +7,19 @@ Pour chaque jour :
 - le titre et les étoiles viennent de puzzle.md. S'il manque, ou si le jour n'a pas
   encore ses 2 étoiles, l'énoncé est retéléchargé avec aoc-cli (cookie de session requis) ;
 - le langage vient des fichiers de solution (pour un notebook : son kernel).
-puzzle.md n'étant pas versionné, un autre clone peut ne pas l'avoir : le titre et les
-étoiles déjà écrits dans le README sont alors conservés (jamais de retour en arrière).
+puzzle.md n'étant pas versionné, un clone peut ne pas l'avoir. Dans ce cas :
+- un jour dont la solution contient du code compte comme terminé (⭐⭐) ;
+- le titre est lu sur la page publique du puzzle (sans cookie), une seule fois ;
+- le titre et les étoiles déjà écrits dans le README ne reculent jamais.
 Seul le bloc entre les marqueurs <!-- progression:... --> du README est réécrit.
 
 Après un nouveau clone, réactiver le hook : git config core.hooksPath .githooks
 """
 
+import html
 import json
 import re
+import urllib.request
 import shutil
 import subprocess
 import sys
@@ -69,6 +73,34 @@ def languages(folder: Path) -> list[str]:
         if language and language not in found:
             found.append(language)
     return found
+
+
+def has_code(folder: Path) -> bool:
+    """Vrai si un fichier de solution du dossier contient du code (pas un notebook vide)."""
+    for file in folder.iterdir():
+        try:
+            if file.suffix == ".ipynb":
+                cells = json.loads(file.read_text(encoding="utf-8")).get("cells", [])
+                if any(c.get("cell_type") == "code" and "".join(c.get("source", [])).strip() for c in cells):
+                    return True
+            elif file.suffix in EXTENSIONS and file.read_text(encoding="utf-8").strip():
+                return True
+        except (OSError, ValueError):
+            continue
+    return False
+
+
+def fetch_title(year: int, day: int) -> str | None:
+    """Titre lu sur la page publique du puzzle, sans cookie ; None si hors ligne ou pas encore ouvert."""
+    request = urllib.request.Request(f"https://adventofcode.com/{year}/day/{day}",
+                                     headers={"User-Agent": "update_readme.py (README progress helper)"})
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            page = response.read().decode("utf-8", "replace")
+    except (OSError, ValueError):
+        return None
+    match = re.search(r"--- Day \d+: (.+?) ---", page)
+    return html.unescape(match.group(1)).replace("|", "/") if match else None
 
 
 def read_puzzle(path: Path) -> tuple[str | None, int]:
@@ -126,11 +158,13 @@ def collect(previous: dict[tuple[int, int], tuple[str | None, int]]) -> dict[int
             match = re.fullmatch(r"day(\d+)", folder.name)
             if not (folder.is_dir() and match):
                 continue
-            number, puzzle = int(match.group(1)), folder / "puzzle.md"
-            refresh(int(year_dir.name), number, puzzle)
+            year, number, puzzle = int(year_dir.name), int(match.group(1)), folder / "puzzle.md"
+            refresh(year, number, puzzle)
             title, stars = read_puzzle(puzzle)
-            old_title, old_stars = previous.get((int(year_dir.name), number), (None, 0))
-            title, stars = title or old_title, max(stars, old_stars)
+            if not puzzle.exists() and has_code(folder):
+                stars = 2  # pas d'énoncé local : du code présent veut dire jour validé
+            old_title, old_stars = previous.get((year, number), (None, 0))
+            title, stars = title or old_title or fetch_title(year, number), max(stars, old_stars)
             days.append(Day(number, folder, title, languages(folder), stars))
         if days:
             years[int(year_dir.name)] = days
