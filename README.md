@@ -11,32 +11,32 @@
 ## Progression
 
 <!-- progression:start -->
-| Année            | Langages | Étoiles    |
-| :--------------: | -------- | :--------: |
-| [2026](src/2026) | Python   | 20 / 24 ⭐ |
-| [2015](src/2015) | Kotlin   | 2 / 50 ⭐  |
+| Année            | Langages | Étoiles   |
+| :--------------: | -------- | :-------: |
+| [2026](src/2026) | Python   | 0 / 24 ⭐ |
+| [2015](src/2015) | Kotlin   | 0 / 50 ⭐ |
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2026
 
-| Jour                 | Puzzle                                                      | Langage | Étoiles |
-| :------------------: | ----------------------------------------------------------- | ------- | :-----: |
-| [1](src/2026/day01)  | [Dusty Shed](https://adventofcode.com/2026/day/1)           | Python  | ⭐⭐    |
-| [2](src/2026/day02)  | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | Python  | ⭐⭐    |
-| [3](src/2026/day03)  | [Foggy Forest](https://adventofcode.com/2026/day/3)         | Python  | ⭐⭐    |
-| [4](src/2026/day04)  | [Perilous Pier](https://adventofcode.com/2026/day/4)        | Python  | ⭐⭐    |
-| [5](src/2026/day05)  | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | Python  | ⭐⭐    |
-| [6](src/2026/day06)  | [Obscured Airfield](https://adventofcode.com/2026/day/6)    | Python  | ⭐⭐    |
-| [7](src/2026/day07)  | [Lava Flows](https://adventofcode.com/2026/day/7)           | Python  | ⭐⭐    |
-| [8](src/2026/day08)  | [Word Pass](https://adventofcode.com/2026/day/8)            | Python  | ⭐⭐    |
-| [9](src/2026/day09)  | [Peaceful Parlor](https://adventofcode.com/2026/day/9)      | Python  | ⭐⭐    |
-| [10](src/2026/day10) | [Icy Expanse](https://adventofcode.com/2026/day/10)         | Python  | ⭐⭐    |
+| Jour                 | Puzzle                                          | Langage | Étoiles  |
+| :------------------: | ----------------------------------------------- | ------- | :------: |
+| [1](src/2026/day01)  | [Jour 1](https://adventofcode.com/2026/day/1)   | Python  | en cours |
+| [2](src/2026/day02)  | [Jour 2](https://adventofcode.com/2026/day/2)   | Python  | en cours |
+| [3](src/2026/day03)  | [Jour 3](https://adventofcode.com/2026/day/3)   | Python  | en cours |
+| [4](src/2026/day04)  | [Jour 4](https://adventofcode.com/2026/day/4)   | Python  | en cours |
+| [5](src/2026/day05)  | [Jour 5](https://adventofcode.com/2026/day/5)   | Python  | en cours |
+| [6](src/2026/day06)  | [Jour 6](https://adventofcode.com/2026/day/6)   | Python  | en cours |
+| [7](src/2026/day07)  | [Jour 7](https://adventofcode.com/2026/day/7)   | Python  | en cours |
+| [8](src/2026/day08)  | [Jour 8](https://adventofcode.com/2026/day/8)   | Python  | en cours |
+| [9](src/2026/day09)  | [Jour 9](https://adventofcode.com/2026/day/9)   | Python  | en cours |
+| [10](src/2026/day10) | [Jour 10](https://adventofcode.com/2026/day/10) | Python  | en cours |
+| [11](src/2026/day11) | [Jour 11](https://adventofcode.com/2026/day/11) | Python  | en cours |
 
 ### <img src="ressources/sapin.svg" alt="" height="28"> 2015
 
-| Jour                | Puzzle                                                                   | Langage | Étoiles  |
-| :-----------------: | ------------------------------------------------------------------------ | ------- | :------: |
-| [1](src/2015/day01) | [Not Quite Lisp](https://adventofcode.com/2015/day/1)                    | Kotlin  | ⭐⭐     |
-| [2](src/2015/day02) | [I Was Told There Would Be No Math](https://adventofcode.com/2015/day/2) | —       | en cours |
+| Jour                | Puzzle                                        | Langage | Étoiles  |
+| :-----------------: | --------------------------------------------- | ------- | :------: |
+| [1](src/2015/day01) | [Jour 1](https://adventofcode.com/2015/day/1) | Kotlin  | en cours |
 <!-- progression:end -->
 
 ## Structure
